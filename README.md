@@ -5,6 +5,33 @@ A Django application to publish talks, schedules, and live Q&A for conference ev
 
 📖 **Full documentation:** <https://pioneershub.github.io/pyconde-talks/>
 
+## Getting started
+
+The [getting started guide](docs/getting-started/index.md) covers prerequisites, the setup script
+stages, and the test users in more detail.
+
+Run the offline first-run setup, which installs dependencies, migrates the database, creates the
+test users, and starts the dev server:
+
+```bash
+RUN_SERVER=true PRETALX_SYNC=false IMPORT_STREAMS=false GEN_FAKE_DATA=true \
+  scripts/dev-setup.sh
+```
+
+When it finishes:
+
+- **App:** <http://127.0.0.1:8000>
+- **Mailpit inbox:** <http://localhost:8025>
+
+Regular users sign in without a password, with a one-time code emailed to them:
+
+1. Open <http://127.0.0.1:8000> and enter `user1@example.com` or `user2@example.com`.
+2. Open Mailpit at <http://localhost:8025> and copy the login code from the email.
+3. Paste the code into the confirmation form.
+
+Admins sign in at <http://127.0.0.1:8000/admin/> with `admin@example.com` and password `admin`.
+These are local development credentials; never use them in a deployment.
+
 ## Features
 
 - **Multi-event support** - manage multiple conferences from a single instance, each with its own
