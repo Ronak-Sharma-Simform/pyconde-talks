@@ -5,6 +5,10 @@ A Django application to publish talks, schedules, and live Q&A for conference ev
 
 📖 **Full documentation:** <https://pioneershub.github.io/pyconde-talks/>
 
+## Project status
+
+This repository is used to try Pex.
+
 ## Features
 
 - **Multi-event support** - manage multiple conferences from a single instance, each with its own
