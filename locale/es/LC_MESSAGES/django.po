@@ -2219,6 +2219,10 @@ msgstr "Título"
 msgid "Description"
 msgstr "Descripción"
 
+#: templates/talks/talk_list.html:131
+msgid "Download calendar"
+msgstr "Descargar calendario"
+
 #: templates/talks/talk_list.html:89
 msgid "Filter by day"
 msgstr "Filtrar por día"

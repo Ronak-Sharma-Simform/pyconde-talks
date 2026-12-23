@@ -3,6 +3,9 @@ Callsite
 Certbot
 Cleese
 DARKGREEN
+DTEND
+DTSTAMP
+DTSTART
 Darmstadium
 Defence
 Dynamicum
@@ -21,6 +24,7 @@ Mcpjson
 NOSONAR
 Noto
 OCSP
+PRODID
 PYTHONDONTWRITEBYTECODE
 PYTHONUNBUFFERED
 Qube
@@ -31,6 +35,8 @@ Retarget
 SAMEORIGIN
 Satoshi
 SonarQube
+VCALENDAR
+VEVENT
 addgroup
 addopts
 adduser
@@ -175,6 +181,7 @@ monosans
 msys
 mtime
 mtimes
+multibyte
 multicriteria
 myadmin
 mypy
