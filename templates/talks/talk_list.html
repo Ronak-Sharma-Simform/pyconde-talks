@@ -116,6 +116,18 @@
           </label>
         {% endif %}
         {% comment %}
+            A plain anchor, not an HTMX control: the form around it reacts to change only, so a
+            click navigates to the download instead of submitting the filters. Kept away from a
+            signed-in visitor with nothing saved, where the file would be an empty calendar.
+        {% endcomment %}
+        {% if user.is_authenticated and saved_talk_ids %}
+          <a href="{% url 'saved_talks_calendar' %}"
+             class="btn-outline-primary inline-flex items-center gap-1 justify-center min-h-11 md:min-h-0">
+            {% svg 'calendar' "h-4 w-4 shrink-0" %}
+            <span>{% trans "Download calendar" %}</span>
+          </a>
+        {% endif %}
+        {% comment %}
             A link, not an HTMX button: a full reload is the only way to be sure every control
             goes back to its default. The old button sent empty values but left the text in the
             search box and the boxes ticked, so the page disagreed with its own results.

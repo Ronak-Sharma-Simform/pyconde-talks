@@ -164,6 +164,17 @@ To keep list rendering fast, the views build a set of the current user's saved t
 page (`SavedTalk.talk_ids_for`) and the template tests membership with the `is_in` filter rather
 than querying per row.
 
+A signed-in attendee can also download their saved talks as a calendar file. The
+`saved_talks_calendar` endpoint at `/talks/saved/calendar.ics` returns an RFC 5545 `VCALENDAR`,
+written by hand in `talks/ics.py` with no extra dependency, that holds one `VEVENT` per saved talk
+the user may see: the title, the UTC start and end, the room as the location, a short description
+with a link back to the talk page, and the talk URL. Saved talks still at the unscheduled sentinel
+are left out, text values are escaped and long lines are folded at 75 octets. The response is an
+attachment named `saved-talks.ics`. The "Download calendar" link sits next to the "Saved only"
+checkbox in the talk list filter panel and appears only for signed-in users who have at least one
+saved talk. It always covers all the user's accessible saved talks, whatever filters the talk list
+is showing.
+
 !!! tip "Saved-tags helper"
 
     The `saved_tags` template library exposes a single `is_in` filter used as
