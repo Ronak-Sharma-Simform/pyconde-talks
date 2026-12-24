@@ -1,5 +1,5 @@
 """
-Saved-talk views: the toggle, and the merge of bookmarks made while logged out.
+Saved-talk views: bookmarking, the calendar download, and the merge of logged-out saves.
 
 Split out from ``talks.views`` so the bookmark endpoints are isolated from the browsing and rating
 views.
@@ -11,17 +11,20 @@ from typing import TYPE_CHECKING, cast
 
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
-from django.http import JsonResponse
+from django.http import HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
+from django.utils import timezone
 from django.utils.translation import gettext as _
-from django.views.decorators.http import require_POST
+from django.views.decorators.http import require_POST, require_safe
 
+from .ics import build_calendar, build_vevent
 from .models import SavedTalk, Talk
 from .utils import is_htmx_request
 
 
 if TYPE_CHECKING:
-    from django.http import HttpRequest, HttpResponse
+    from django.http import HttpRequest
 
     from users.models import CustomUser
 
@@ -87,6 +90,51 @@ def _parse_merge_ids(body: bytes) -> list[int] | None:
         return None
     # ``True`` is an int in Python, so exclude bools explicitly rather than by type alone.
     return [i for i in raw_ids if isinstance(i, int) and not isinstance(i, bool) and i > 0]
+
+
+@login_required
+@require_safe
+def saved_talks_calendar(request: HttpRequest) -> HttpResponse:
+    """
+    Download the current user's saved talks as an iCalendar file.
+
+    The file is a snapshot for the user's own calendar client, not a subscribable feed, so it is
+    built on demand and stored nowhere. The queryset carries both rules at once: the rows are the
+    caller's own bookmarks, and ``accessible_to`` keeps out a saved talk the caller may no longer
+    list (hidden, unlisted event, deactivated event). ``scheduled`` drops a bookmark whose talk has
+    no real slot yet, since there is nothing to put on a calendar.
+    """
+    user = cast("CustomUser", request.user)
+    talks = (
+        Talk.objects.accessible_to(user)
+        .filter(saved_by__user=user)
+        .scheduled()
+        .select_related("room")
+        .order_by("start_time", "pk")
+    )
+
+    dtstamp = timezone.now()
+    host = request.get_host()
+    events = [
+        build_vevent(
+            talk,
+            talk_url=request.build_absolute_uri(reverse("talk_detail", kwargs={"pk": talk.pk})),
+            uid_domain=host,
+            dtstamp=dtstamp,
+        )
+        for talk in talks
+    ]
+
+    response = HttpResponse(
+        build_calendar(events).encode("utf-8"),
+        content_type="text/calendar; charset=utf-8",
+    )
+    # A fixed filename: no user data reaches the header, so there is nothing to break out of it.
+    response["Content-Disposition"] = 'attachment; filename="talks.ics"'
+    # One attendee's personal schedule. A shared cache holding this response would hand it to the
+    # next visitor, so it must neither be stored nor reused.
+    response["Cache-Control"] = "private, no-store"
+    return response
 
 
 @login_required

@@ -114,6 +114,15 @@
             {% svg 'bookmark-solid' "h-4 w-4 text-yellow-500" %}
             <span>{% trans "Saved only" %}</span>
           </label>
+          {% comment %}
+            Shown only when the user has saved talks: with nothing saved the link would download an
+            empty calendar. A plain anchor rather than an HTMX request, so the browser saves the file
+            the way it saves any other download.
+          {% endcomment %}
+          {% if saved_talk_ids %}
+            <a href="{% url 'saved_talks_calendar' %}"
+               class="btn-neutral justify-center min-h-11 md:min-h-0">{% trans "Download calendar" %}</a>
+          {% endif %}
         {% endif %}
         {% comment %}
             A link, not an HTMX button: a full reload is the only way to be sure every control
