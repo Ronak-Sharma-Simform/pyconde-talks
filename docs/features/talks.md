@@ -164,6 +164,22 @@ To keep list rendering fast, the views build a set of the current user's saved t
 page (`SavedTalk.talk_ids_for`) and the template tests membership with the `is_in` filter rather
 than querying per row.
 
+### Calendar export
+
+The talk list offers a "Download calendar" link next to the "Saved only" filter, shown only to a
+signed-in attendee who has at least one saved talk. The link downloads
+`GET /talks/saved/calendar.ics`: an iCalendar file with one `VEVENT` per saved talk, carrying the
+title as the summary, UTC start and end times, the room as the location, and a short description
+plus an absolute link back to the talk page.
+
+The file is built by hand in
+[`talks/ics.py`](https://github.com/PioneersHub/pyconde-talks/blob/main/talks/ics.py), since the
+project has no iCalendar dependency: that module holds the RFC 5545 text escaping and the folding at
+75 octets. The talks are scoped through `accessible_to` and `scheduled()`, so a bookmark on a hidden
+talk, an event the attendee may not list, a deactivated event, or a talk without a start time never
+reaches the file. It is an on-demand download for the attendee's own calendar client, not a
+subscribable feed.
+
 !!! tip "Saved-tags helper"
 
     The `saved_tags` template library exposes a single `is_in` filter used as

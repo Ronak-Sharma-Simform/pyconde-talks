@@ -85,6 +85,9 @@ distroless
 djlint
 docformatter
 docstrings
+dtend
+dtstamp
+dtstart
 dumpall
 dumpdata
 elif
@@ -210,6 +213,7 @@ pipefail
 prek
 pretalx
 privkey
+prodid
 psutil
 psycopg
 putalpha
@@ -297,10 +301,13 @@ upvote
 urllib
 urlopen
 usefixtures
+vcalendar
 venv
+vevent
 viewports
 vimeocdn
 virtualenv
+vtimezone
 webp
 wolfi
 worktree
