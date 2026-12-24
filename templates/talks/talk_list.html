@@ -236,5 +236,10 @@
          hx-get="{% url 'talk_list' %}"
          hx-include="#filters-form, #search-form"
          hx-trigger="every 300s">{% partial talk-list %}</div>
+    {% comment %}
+      Outside the list partial on purpose: a search, a filter change and the poll all re-render
+      the container, and the link has to stay put while they do.
+    {% endcomment %}
+    <a href="#top" class="link-muted mt-4 min-h-11 text-sm">{% trans "Back to top" %}</a>
   </div>
 {% endblock content %}

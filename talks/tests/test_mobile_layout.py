@@ -279,6 +279,24 @@ class TestTalkListLayout:
 
 
 # ---------------------------------------------------------------------------
+# Talk list: back to top
+# ---------------------------------------------------------------------------
+@pytest.mark.django_db
+class TestTalkListBackToTopLink:
+    """The link has to survive the list's HTMX swaps and work with no script."""
+
+    def test_the_link_sits_below_the_list(self, client: Client, public_event: Event) -> None:
+        """Outside the swapped container, so a search or a poll cannot take it away."""
+        body = client.get(reverse("talk_list")).content.decode()
+
+        assert body.index('id="talks-container"') < body.index('href="#top"')
+        anchor = re.search(r'<a [^>]*href="#top"[^>]*>', body)
+        assert anchor is not None
+        assert "hx-" not in anchor.group(0)
+        assert "onclick" not in anchor.group(0)
+
+
+# ---------------------------------------------------------------------------
 # Schedule: agenda below md, grid above
 # ---------------------------------------------------------------------------
 @pytest.mark.django_db
