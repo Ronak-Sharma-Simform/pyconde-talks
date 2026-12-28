@@ -277,6 +277,20 @@ class TestTalkListLayout:
 
         assert response.context["filters_active"] is False
 
+    def test_back_to_top_link_is_on_the_page(
+        self,
+        client: Client,
+        public_event: Event,
+    ) -> None:
+        """A long list needs a way back up, and the link must not sit in the swapped element."""
+        body = client.get(reverse("talk_list")).content.decode()
+
+        link = re.search(r'<a\s[^>]*href="#"[^>]*>\s*Back to top\s*</a>', body)
+
+        assert link, "the back to top link is not on the page"
+        # #talks-container is the HTMX swap target, so the link has to come after it.
+        assert body.index('id="talks-container"') < link.start()
+
 
 # ---------------------------------------------------------------------------
 # Schedule: agenda below md, grid above

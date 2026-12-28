@@ -236,5 +236,12 @@
          hx-get="{% url 'talk_list' %}"
          hx-include="#filters-form, #search-form"
          hx-trigger="every 300s">{% partial talk-list %}</div>
+    {% comment %}
+      Outside the talks container on purpose: that element is the HTMX swap target for the search
+      box, the filters and the 300-second refresh, so a link rendered inside it would be re-emitted
+      on every one of those.
+    {% endcomment %}
+    <a href="#"
+       class="mt-4 inline-block text-sm text-brand-blue hover:underline">{% trans "Back to top" %}</a>
   </div>
 {% endblock content %}
