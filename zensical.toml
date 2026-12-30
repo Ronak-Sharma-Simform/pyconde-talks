@@ -52,8 +52,10 @@ nav = [
     { "Documentation" = "development/documentation.md" },
   ] },
   { "Reference" = [
+    { "Endpoints" = "reference/endpoints.md" },
     { "Management commands" = "reference/management-commands.md" },
     { "Pretalx sync" = "reference/pretalx-sync.md" },
+    { "Templates" = "reference/templates.md" },
   ] },
   { "Deployment" = [
     "deployment/index.md",
